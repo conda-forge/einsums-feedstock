@@ -1,6 +1,6 @@
 {% set version = "2.0.0a2" %}
 {% set stripes_version = "1.0.0" %}
-{% set waggle_version = "1.0.1" %}
+{% set waggle_version = "1.1.1" %}
 {% set build_number = 0 %}
 
 package:
@@ -16,7 +16,7 @@ source:
     sha256: 2e9eee12ecaeeeed3e93bca5a547e2af89fedfa93d80df9ef4823ca81538b6e2
     folder: stripes-src
   - url: https://github.com/Einsums/Waggle/archive/v{{ waggle_version }}.tar.gz
-    sha256: 119cd104034ca06fd10438af65015c8ee7512c151cf584f65bf9a763acdf258f
+    sha256: d16ee7874a6758eb0a984d6c0ebedc7eb9d549f404f503e0b361894be05fb8ad
     folder: waggle-src
 
 build:
@@ -82,7 +82,7 @@ outputs:
         - pybind11
         - pybind11-abi
         - fmt
-        - apiary >=1.3.1,<2  # the codegen tool, which waggle._core's bindings are generated with
+        - apiary >=1.4,<2  # the codegen tool, which waggle._core's bindings are generated with; 1.4 finds the binding library
       run:
         - python
         # The viewer needs textual; the report and diff commands do not, and the viewer says how
@@ -142,14 +142,14 @@ outputs:
         - spdlog
         - cpptrace
         - mimalloc >=3.3,<3.7,!=3.4.0,!=3.4.1
-        - apiary-annotations >=1.3.1,<2  # the APIARY_* macros only; the C++ build generates no code
+        - apiary-annotations >=1.5,<2  # the APIARY_* macros only; the C++ build generates no code
         - einsums-stripes {{ stripes_version }}
         - einsums-waggle {{ waggle_version }}
         - catch2
       run:
         # EinsumsConfig.cmake finds these for every consumer, so they are needed at run time even
         # where nothing links them (Stripes' headers, Apiary's annotation contract).
-        - apiary-annotations >=1.3.1,<2
+        - apiary-annotations >=1.5,<2
         - einsums-stripes
         - einsums-waggle
 
@@ -221,7 +221,7 @@ outputs:
         - spdlog
         - cpptrace
         - mimalloc >=3.3,<3.7,!=3.4.0,!=3.4.1
-        - apiary >=1.3.1,<2  # the codegen tool, which the bindings are generated with
+        - apiary >=1.5,<2  # the codegen tool, which the bindings are generated with
         - einsums-stripes {{ stripes_version }}
         - einsums-waggle {{ waggle_version }}
         - {{ pin_subpackage('einsums', exact=True) }}
