@@ -1,5 +1,5 @@
-{% set version = "1.1.6" %}
-{% set build_number = 1 %}
+{% set version = "1.1.7" %}
+{% set build_number = 0 %}
 
 package:
   name: einsums-split
@@ -9,7 +9,7 @@ source:
   url: https://github.com/Einsums/Einsums/archive/v{{ version }}.tar.gz
   patches:
     - 0001-always-install-Py-tests.patch
-  sha256: 20a8e56157afa4e8fcfbae2174088dc20fff43e70f8e1f45773a9ff85b0afb35
+  sha256: eae4d9c57181b367c61c78acb9a361b7030d3b050194cc7c8028eec0e9c6fde0
 
 build:
   number: {{ build_number }}
